@@ -1,11 +1,22 @@
-﻿Markdown by design doesn't create HTML with embedded source code formatting, as it generates just a block of HTML. Unless you exported HTML with all assets that you see in the preview, the output doesn't automatically show syntax coloring.
+Markdown by design doesn't create HTML with embedded source code formatting. All code is generated as plain `<pre><code>` blocks without any special directives as to what syntax is used. Unless you exported HTML with all related assets that you see in the preview, the output doesn't automatically show syntax coloring.
 
 ### Markdown Code Output
 Markdown dictates that code blocks are exported as plain `<pre><code>` blocks into HTML, and it's up to the hosting page or application to provide the syntax highlighting.
 
-MM's previewer includes the logic via JavaScript to render the code blocks as highlighted HTML using the <a href="https://highlightjs.org/" target="top">highlightJS</a> Javascript library.
+MM's previewer includes the logic via JavaScript to render the code blocks as highlighted HTML using the <a href="https://highlightjs.org/" target="top">highlightJS</a> Javascript library that turns this html into a properly highlighted C# code block.
 
-For example a block of HTML code that is highlighted like this:
+For example the following Markdown:
+
+````markdown
+```html
+<nav class="nav-header">
+    <a href="#home" class="nav-button">Home</a>
+    <a href="#article" class="nav-button">Articles</a>
+</nav>
+```
+````
+
+renders into syntax colored Html like this:
 
 ```html
 <nav class="nav-header">
@@ -14,7 +25,7 @@ For example a block of HTML code that is highlighted like this:
 </nav>
 ```
 
-is actually rendered in the underlying HTML like this:
+HighlightJS then turn this HTML into nicely syntax colored text you see in the first code sample:
 
 ```html
 <pre><code class="language-html">&lt;nav class=&quot;nav-header&quot;&gt;
@@ -24,7 +35,7 @@ is actually rendered in the underlying HTML like this:
 </code></pre>
 ```
 
-HighlightJS then turn this HTML into nicely syntax colored text you see in the first code sample. There are a number of other JavaScript based Syntax Highlighters available, but highlightJs is amongst the easiest and fastest rendering ones so that's what we provide.
+The underlying Html however uses `Pre>code.language-html` where `-html` is the language code that highlightJs (or several other highlighters) keys off of to figure which syntax to render. There are a number of other JavaScript based Syntax Highlighters available, but highlightJs is amongst the easiest and fastest rendering ones so that's what we provide in MM. 
 
 Note that code is HTML encoded so it's safe to display without script injection, but the actual code is not in any way marked up for syntax coloring other than using the start tags that identify the optional syntax in use:
 
@@ -53,11 +64,11 @@ In order to use HighlightJs you can copy the following folder:
 You can add the following to your HTML document to enable syntax coloring:
 
 ```html
-<link href="scripts/highlightjs/styles/github-gist.css" rel="stylesheet" />
-<script src="scripts/highlightjs/highlight.pack.js"></script>
+<link href="scripts/highlightjs/styles/vs2015.css" rel="stylesheet" />
+<script src="scripts/highlightjs/highlight.min.js"></script>
 
-<!--<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.11.0/styles/default.min.css">-->
-<!--<script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.11.0/highlight.min.js"></script>-->
+<!-- load any custom addins - additional languages etc. -->
+<script src="scripts/hightlights-addins/cshtml-razor.min.js"></script>
 
 <script>
 function highlightCode() {
