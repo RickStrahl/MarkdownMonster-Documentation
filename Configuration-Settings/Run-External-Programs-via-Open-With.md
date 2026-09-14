@@ -1,4 +1,4 @@
-﻿Sometimes you need to access an external program to view a file or perform additional tasks beyond what Markdown Monster can provide. Perhaps you need some advanced text editing that MM doesn't provide, or perhaps you want to use a custom image editor to quickly edit an image file.
+Sometimes you need to access an external program to view a file or perform additional tasks beyond what Markdown Monster can provide. Perhaps you need some advanced text editing that MM doesn't provide, or perhaps you want to use a custom image editor to quickly edit an image file.
 
 There are a couple of ways you can access external programs and optionally reference the currently open or selected file:
 
@@ -43,6 +43,8 @@ External Programs have to be configured **manually** in the `MarkdownMonster.jso
 > #### @icon-warning External Editing of MarkdownMonster.json
 > If you make changes to `MarkdownMonster.json` outside of the Markdown Monster editor, make sure that Markdown Monster is **not running** before saving. Otherwise MM will overwrite your changes before they are used. Using the internal editor detects changes to the configuration file and reloads the configuration settings upon save, so changes are preserved.
 
+
+### Common Examples
 Here's what the `ExternalPrograms` configuration in `markdownmonster.json` looks like with some examples:
 
 ```json
@@ -50,21 +52,21 @@ Here's what the `ExternalPrograms` configuration in `markdownmonster.json` looks
   {
     "Name": "Open in VS Code",
     "Executable": "C:\\Program Files\\Microsoft VS Code\\Code.exe",
-    "Args": "\"{0}:{1}:{2}\" -g",
+    "Args": "\"{CurrentFile}:{CurrentRow}:{CurrentColumn}\" -g \"{ProjectFolder}\"",
     "SaveBeforeActivation": true,
     "Extensions": "TEXT,FOLDER"
   },
   {
     "Name": "Open in Paint.NET",
     "Executable": "C:\\Program Files\\paint.net\\paintdotnet.exe",
-    "Args": "{0}",
+    "Args": "{CurrentFile}",
     "Extensions": "IMAGE"
   },
   {
 	"Name": "Open in SmartGit",
     "Executable": "C:\\Program Files\\SmartGit\\bin\\smartgit.exe",
     "SaveBeforeActivation": false,
-    "Args": "{0}",
+    "Args": "{CurrentFile}",
     "Extensions": ""
   },
   {
@@ -93,12 +95,26 @@ Can also be an **HTTP Url** to open a Web site.
 * **Args**  
 Command line arguments to pass to the application. There are a number of expansions that can be used
 
-   * `{0}`  -  Current selected item, the active file or the folder browser selection
-   * `{1}`  -  Current Line Number - only applies for the Active Document Context Menu
-   * `{2}`  -  Current Cursor Column - only applies to the Active Document Context Menu
-   * `{CurrentFile}` - Explicitly specifies the current file
-   * `{CurrentFolder}` - Explicitly specifies the current folder
-   * `{ToClipBoardText}` - If specified adds file content to the clipboard.  If the document in the editor is opened via the Editor context menus, the current document text is used. If selecting a file in the Folder Browser, the content of any text file from disk is used. This feature is useful when the external application doesn't support a file name via arguments, and it's often useful with URLs where you can later paste content into a form/page.
+    * **\{CurrentFile\}**  
+    Currently open document in the editor or file selected in Folder Browser. Holds the full path to the file.
+    
+    * **\{CurrentRow\}/\{CurrentColumn\}**  
+    Current editor location. If no document is open these default to 0.
+    
+    * **\{CurrentFolder\}**  
+    Full path to the current folder of the document.
+    
+    * **\{ProjectFolder\}**  
+    The location of a **Project Folder** if one is defined. [Project folder](dm-topic://_5FZ0OZKLN) is either an open MM project, or a folder that has one of the known Marker files placed within a parent folder. If no project folder can be found the document's folder is used.
+    
+    * **\{ToClipboardText\}**  
+    If specified adds file content to the clipboard.  If the document in the editor is opened via the Editor context menus, the current document text is used. If selecting a file in the Folder Browser, the content of any text file from disk is used. This feature is useful when the external application doesn't support a file name via arguments, and it's often useful with URLs where you can later paste content into a form/page.
+    
+    There are also legacy numeric parameters that still work but we recommend you use the full names:
+    
+    * `{0}`  -  same as `{CurrentFile}`
+    * `{1}` `{2}`  -  same as `{CurrentRow}` and `{CurrentFolder}`
+    * `{3}`  -  same as `{ProjectFolder}`
    
 * **Extensions**  
 The Extensions list is a filter that determines whether the program is available for a given file or folder. You can optionally specify a comma delimited list of file extensions that this program can be applied to. 

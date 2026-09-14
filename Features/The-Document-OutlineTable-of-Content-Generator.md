@@ -1,4 +1,4 @@
-﻿You can use the Document Outline panel to navigate your open Markdown documents and generate a Table of contents for longer documents at the cursor position.
+You can use the Document Outline panel to navigate your open Markdown documents and generate a Table of contents for longer documents at the cursor position.
 
 Here's what the Document Outline looks like:
 
@@ -19,7 +19,12 @@ The primary use for the Document outline is to provide quick document navigation
 > The Document Outline sidebar is available only on Markdown documents and disappears on non-Markdown docs.
 
 ### Embedding a Table of Contents
-The @icon-edit button in the toolbar lets you generate a Table of Contents as a list of Markdown links that point to the internal links of the page. 
+The @icon-edit button in the toolbar lets you generate a Table of Contents (TOC) as a list of Markdown links that point to the internal links of the page. 
+
+#### First time TOC Creation at Cursor Position
+If no existing TOC existes in the document, a new TOC is created **at the current location and starting and with headers *below* that location**. 
+
+> It's often common for the TOC not to include the document title and start at the first header or after an introduction or other start of document table. In those cases you can create the TOC **after** those headers.
 
 The TOC is embedded into the Markdown document at the current cursor position, as a list of markdown tags delimited by HTML comments that identify the table of content and allow the TOC to be replaced on subsequent re-generation.
 
@@ -52,7 +57,10 @@ Here's an example of a generated TOC:
 <!-- End Document Outline -->
 ```
 
-You can update the outline at any time and will be prompted if a TOC already exists. If you continue, the existing document TOC is replaced with the new current updated one.
+#### Subsequent Table of Contents Generation
+If a TOC already exists in the document and you embed a new one, MM will **replace the existing table of content** starting from the location of the already embedded TOC.
+
+If you want to move the TOC to a new location or change the what's included, delete the old TOC and then regenerate in the new location.
 
 ### Setting the Max Outline Level
 The default max outline level is `H1` - `H4` meaning all headers up to **H4** are included in the outline and Table of Contents creation, but **H5** and **H6** are not.

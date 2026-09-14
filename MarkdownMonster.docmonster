@@ -164,6 +164,7 @@
       "remarks": "",
       "example": "",
       "sortOrder": 100,
+      "isExpanded": true,
       "updated": "2026-02-23T12:57:49.1300258-08:00",
       "helpId": "356",
       "classInfo": {
@@ -292,7 +293,7 @@
           "remarks": "",
           "example": "",
           "sortOrder": 110,
-          "updated": "2025-05-27T11:45:08.86331-07:00",
+          "updated": "2026-09-14T12:41:43.3203685-07:00",
           "helpId": "5212",
           "classInfo": {
             "assembly": "",
@@ -1734,6 +1735,7 @@
       "remarks": "",
       "example": "",
       "sortOrder": 40,
+      "isExpanded": true,
       "updated": "2025-07-05T14:20:28.3276149-07:00",
       "helpId": "352",
       "classInfo": {
@@ -1902,7 +1904,7 @@
           "remarks": "",
           "example": "",
           "sortOrder": 10,
-          "updated": "2025-03-02T14:51:28.3010594-08:00",
+          "updated": "2026-07-29T16:39:53.03411-07:00",
           "helpId": "16908",
           "classInfo": {
             "assembly": "",
