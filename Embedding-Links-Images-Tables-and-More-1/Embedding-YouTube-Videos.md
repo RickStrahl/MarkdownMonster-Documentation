@@ -1,4 +1,4 @@
-﻿You can easily embed YouTube videos into your Markdown content. You Tube provides convenient embedding links that can be used to host YouTube videos directly in your own Html content with the ability to play inline and to jump to YouTube. 
+You can easily embed YouTube videos into your Markdown content. You Tube provides convenient embedding links that can be used to host YouTube videos directly in your own Html content with the ability to play inline and to jump to YouTube. 
 
 Unfortunately embedded `<iframe>`'s don't work for all hosting platforms that may use your markdown, so Markdown Monster provides other ways to create and embed images links to YouTube as an alternative.
 

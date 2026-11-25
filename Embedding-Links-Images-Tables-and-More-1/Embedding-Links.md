@@ -1,4 +1,4 @@
-﻿You can embed links into document content in several ways:
+You can embed links into document content in several ways:
 
 * Using the Link Dialog *(ctrl-k)*
 * Using inline text linking  *(ctrl-shift-k)*

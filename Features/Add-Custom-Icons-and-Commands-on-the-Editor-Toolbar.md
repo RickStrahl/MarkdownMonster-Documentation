@@ -1,10 +1,10 @@
-The Editor toolbar at the top of the Window allows embedding of common Markdown markup on the selected text. The toolbar is kept relatively simple and so it doesn't wrap all operations that are supported. 
+The Editor toolbar at the top of the Window allows embedding of common Markdown markup on the selected text. The toolbar is kept relatively simple and so it doesn't wrap all possible operations that are supported and certainly not all Html based operations.
 
-It's possible to extend the toolbar with custom operations:
+## AdditionalToolbarIcons Setting
+However, You can use the `AdditionalToolbarIcons` configuration setting to add custom icons and markup operations to the Markdown Monster Editor toolbar:
 
 * Adding additional built-in commands
 * Adding custom HTML markup commands
-
 
 You can do this by using the `Configuration.Editor.AdditionalToolbarIcons` which is a collection of an icon name plus a an action name. For example:
 
@@ -23,9 +23,38 @@ You can do this by using the `Configuration.Editor.AdditionalToolbarIcons` which
 
 ![](/images/AddCustomIcons.png)
 
-The item in each map is a [FontAwesome 6 Icon](https://fontawesome.com/icons) to be used as an icon, the second is the name of an existing command. The last (Coffee) example, uses `html|cite` as the value which results in custom tag created around the text as `<cite>text</cite>`.
+### Formatting
+The formats supported for `AdditionalToolbarIcons` are:
 
-### Built-in Commands 
+* `"FontAwesomeIconId": "MMSupportedTag"`
+* `"FontAwesomeIconId": "html|htmlTag"`
+* `"FontAwesomeIconId": "html|htmlTemplate{0}htmlTemplate"`
+
+### FontAwesome Icon Selection
+The first key value of each item is the  [FontAwesome 6 Icon Id](https://fontawesome.com/icons) which has to be specified in **Pascal Case** that replaces the snake case FontAwesome ids. 
+
+Examples:
+
+* "PlainPascalId"
+* "Duotone_PlainPascalCaseId"
+* "Solid_PlainPascalCaseId"
+* "Regular_PlainPascalCaseId"
+
+These values are translated into the appropriate icons to use on the toolbar.
+
+Actual Pascal Case examples looks like this:  
+  
+* "Highlighter"   (from highligher)
+* "CircleUser"    (from circle-user)
+* "ArrowRight"    (from arrow-right)
+
+For compound values:
+
+* "Duotone_Highlighter"   
+* "Solid_CircleUser"    
+* "Regula_ArrowRight" 
+
+### Built-in Markdown Monster Editor Commands 
 Built in commands handle the visible toolbar operations, plus a few additional ones that are not actually shown on the toolbar. The following 3 commands are not already on the toolbar:
 
 * `small` - adds text in `<small>txt</small>`
@@ -39,7 +68,7 @@ All available commands can be found in the code shown at the end of this topic:
 
 > You can also create custom addins that extend the default markup 'commands' by implementing [MarkdownMonsterAddin.OnEditorCommand](dm-topic://MarkdownMonsterAddin.OnEditorCommand) and creating your own commands.
 
-### Custom HTML Tag Wrapping
+### Custom Sinple HTML Tag Wrapping
 You can also create a custom HTML commands that wrap the selected text into an HTML element tag. For example:
 
 ```json
@@ -55,7 +84,9 @@ You can also create a custom HTML commands that wrap the selected text into an H
 This gives you access to formatting just about any HTML markup.
 
 ### Template Content
-Additionally you can also create custom HTML output using a simple 'wrapping' template where you use `{0}` to signify the selection.  For example:
+Additionally you can also create custom HTML (or plain text) output using a simple template where you use `{0}` to signify the active selection.  
+
+For example:
 
 ```json
 "AdditionalToolbarIcons": {

@@ -7,8 +7,8 @@ var helpBuilder = null;
         basePath: window.page.basePath,
         initializeLayout: initializeLayout,
         initializeTOC: initializeTOC,
-        isLocalUrl: isLocalUrl,        
-        expandTopic: expandTopic,        
+        isLocalUrl: isLocalUrl,
+        expandTopic: expandTopic,
         expandParent: expandParents,
         tocExpandAll: tocExpandAll,
         tocExpandTop: tocExpandTop,
@@ -18,17 +18,17 @@ var helpBuilder = null;
         updateDocumentOutline: updateDocumentOutline,
         refreshDocument: refreshDocument,
         configureAceEditor: null, // set in aceConfig
-        search: { 
+        search: {
             mode: "detailed",
             results: [],
-            searchText: ""            
+            searchText: ""
         }
-    };    
-    
+    };
+
     //var tocConfig = {
     //    html: null,
     //    timestamp: new Date()
-    //}    
+    //}
 
     function initializeLayout(notused) {
         // modes: none/0 - with sidebar,  1 no sidebar
@@ -45,12 +45,12 @@ var helpBuilder = null;
 
         if (!isLocalUrl()){
 	        // load internal help links via Ajax
-	        $(".page-content").on("click", "a", function (e) {            
+	        $(".page-content").on("click", "a", function (e) {
 	            var href = $(this).attr("href");
-	            if (href.startsWith("_")) {                    
+	            if (href.startsWith("_")) {
 	                loadTopicAjax(href);
 	                return false; // stop navigation
-	            } 
+	            }
 	        })
             .on("dblclick", "img", function() {
                 if ( $(this).parents("a").length > 0)
@@ -59,17 +59,17 @@ var helpBuilder = null;
                 var href = $(this).attr("src");
                 window.open(href);
             });
-                    
+
             var id = getIdFromUrl();
 
             if (id){
-                setTimeout(function() {                 
+                setTimeout(function() {
                     $(".toc li .selected").removeClass("selected");
 
                     var $a = $("#" + id);
                     $a.parent().addClass("selected");
                     if ($a.length > 0)                     {
-                        $a[0].scrollIntoView(); 
+                        $a[0].scrollIntoView();
                         var href = $a.attr("href");
                         loadTopicAjax(href); // new page url
                     }
@@ -78,29 +78,29 @@ var helpBuilder = null;
     	}
 
         if (isLocalUrl() || mode === 1) {
-            hideSidebar();                        
-        } else {            
-           
-            // sidebar or hamburger click handler`  
+            hideSidebar();
+        } else {
+
+            // sidebar or hamburger click handler`
             $(document.body).on("click", ".sidebar-toggle", toggleSidebar);
             $(document.body).on("dblclick touchend", ".splitter", toggleSidebar);
-             
+
             $(".sidebar-left").resizable({
                 handleSelector: ".splitter",
                 resizeHeight: false
             });
 
             // handle back/forward navigation so URL updates
-            window.onpopstate = function (event) {                
+            window.onpopstate = function (event) {
                 if (history.state?.URL)
                     loadTopicAjax(history.state.URL);
-            }             
-            
+            }
+
         }
 
-        setTimeout(function() {        
+        setTimeout(function() {
             helpBuilder.refreshDocument();
-            scrollSpy();                        
+            scrollSpy();
         },10);
 
         setTimeout(()=> $.get(helpBuilder.basePath + "TableOfContents.html", loadTableOfContents,),20);
@@ -129,29 +129,35 @@ var helpBuilder = null;
         return true;
     }
 
-    function loadTopicAjax(href) {       
+    function loadTopicAjax(href) {
         var hrefPassed = true;
 
         if (typeof href != "string") {
-            var $a = $(this);
+            let a$ = null;
+			if (href.length)
+			{
+				$a = href;
+			}
+            else {
+				$a = $(this);
+			}
             href = $a.attr("href");
-            hrefPassed = false;                        
+            hrefPassed = false;
 
             $(".toc li .selected").removeClass("selected");
-            $a.parent().addClass("selected");   
-        }        
-        
+            $a.parent().addClass("selected");
+        }
+
         var $a = get$Link(href);
         if ($a.length > 0)
             expandTopic($a);
 
         // ajax navigation
         if (href.startsWith("_") || href.startsWith("/")) {
-            $.get(href, function (html) {                           
+            $.get(href, function (html) {
                 var $html = $(html);
                 var title = html.extract("<title>", "</title>");
                 window.document.title = title;
-
 
                 var $content = $html.find(".main-content");
                 if ($content.length > 0) {
@@ -170,19 +176,17 @@ var helpBuilder = null;
 
                     html = $content.html();
                     $(".main-content").html(html);
-                    
-                    
-                    $(".main-content").scrollTop(0);                    
+
+
+                    $(".main-content").scrollTop(0);
                     setTheme();
                 } else
                     return;
 
-               
-
                 var $banner = $html.find(".banner");
                 if ($banner.length > 0);
                 $(".banner").html($banner.html());
-                
+
                 helpBuilder.refreshDocument();
 
                 $(".main-content").scroll(debounce(scrollSpy,100));
@@ -190,20 +194,28 @@ var helpBuilder = null;
 
                 // if(helpBuilder.search.searchText)
                 //    helpBuilder.tocClearSearchBox();
-            });
+            })
             return false;  // don't allow click
+        } else
+        {
+            setTimeout(()=> {
+                var id = findIdByTopic(href);
+                if (id)
+                     loadTopicAjax($("#" + id));
+            }, 850);
+            return false;
         }
         return true;  // pass through click
-    }; 
+    };
 
     function get$Link(hrefOrId) {
-        if (!hrefOrId) return null;            
+        if (!hrefOrId) return null;
         var $a = hrefOrId;
 
         if (typeof $a !== "object") {
 
-            if (hrefOrId.startsWith("/")) 
-                $a = $(".toc li a[href='" + hrefOrId + "']");            
+            if (hrefOrId.startsWith("/"))
+                $a = $(".toc li a[href='" + hrefOrId + "']");
             else
                 $a = $("#" + hrefOrId.toLowerCase());
         }
@@ -215,36 +227,36 @@ var helpBuilder = null;
         if (!html) {
             hideSidebar();
             return;
-        } 
+        }
 
         var $tocContent = $("<div>" + getBodyFromHtmlDocument(html) + "</div>").find(".toc-content");
 
-        $tocContent.find("a").each(function () {       
+        $tocContent.find("a").each(function () {
             var href = $(this).attr("href");
             if (href && !href.startsWith("http") && !href.startsWith("mailto:") && !href.startsWith("javascript:"))
-                this.href = helpBuilder.basePath + href;                                    
+                this.href = helpBuilder.basePath + href;
         });
         $tocContent.find("img").each(function () {
             var src = $(this).attr("src");
-            if (src && !src.startsWith("http")) 
-                this.src = helpBuilder.basePath + src;                            
+            if (src && !src.startsWith("http"))
+                this.src = helpBuilder.basePath + src;
         });
 
         $("#toc-container").html($tocContent.html());
-        
+
         showSidebar();
 
-        // handle AJAX loading of topics        
+        // handle AJAX loading of topics
         $(".toc").on("click", "li a", loadTopicAjax);
 
         initializeTOC();
-        
+
         return false;
     }
 
     function initializeTOC() {
         // Handle clicks on + and -
-        $("#toc-container").on("click",".toc li>i.fa",function () {            
+        $("#toc-container").on("click",".toc li>i.fa",function () {
             expandTopic($(this).find("~div a").prop("id") );
         });
 
@@ -252,16 +264,16 @@ var helpBuilder = null;
 
         // topic selection and expansion of active tree
         setTimeout(()=> {
-            tocCollapseAll();  
-            
+            tocCollapseAll();
+
             var topic = getUrlEncodedKey("topic");
             a$ = get$Link(topic);  // getUrlEncodedKey("topic");
 
             if (a$ && a$.length > 0) {
-                var id = a$[0].id;                                
-                expandParents(id);           
+                var id = a$[0].id;
+                expandParents(id);
             }
-            else 
+            else
             {
                 var page = window.location.href.extract("://", ".html");
                 if (page) {
@@ -276,7 +288,7 @@ var helpBuilder = null;
                 else {
                     // expand all root topics
                     $(".toc>li>div>a").each(function () {
-                        // default show index tre                
+                        // default show index tre
                         expandTopic(this.id);
                     })
                 }
@@ -284,8 +296,8 @@ var helpBuilder = null;
 
         });
 
-                
-        var searchKeyupFunc = debounce(function() {   
+
+        var searchKeyupFunc = debounce(function() {
             var $searchBox = $(this);
             var searchText = $searchBox.val();
             helpBuilder.search.searchText = searchText;
@@ -301,7 +313,7 @@ var helpBuilder = null;
                     advancedSearch(searchText);
             else
                 clearSearchPane();
-            
+
         },200);
         $("#SearchBox").on("keyup",searchKeyupFunc);
 
@@ -309,7 +321,7 @@ var helpBuilder = null;
 
     function loadSearchIndex() {
         var pxhr = $.getJSON(window.page.basePath + "SearchIndex.js")
-        .done( function (documents) {        
+        .done( function (documents) {
             // build the index
             var idx = lunr(function () {
                 this.ref('id')
@@ -331,7 +343,7 @@ var helpBuilder = null;
 
             advancedSearch(helpBuilder.search.searchText, true); // load the index and search
         })
-        .fail(function() { 
+        .fail(function() {
             $("#SearchOptions").hide();
             clearSearchPane();
             return;
@@ -367,7 +379,7 @@ var helpBuilder = null;
                 helpBuilder.searchIndex = idx;
             }
 
-            var res = helpBuilder.searchIndex.search(searchText);                  
+            var res = helpBuilder.searchIndex.search(searchText);
             $aList = [];
             for (let index = 0; index < res.length; index++) {
                         var id =  res[index].ref;
@@ -375,65 +387,65 @@ var helpBuilder = null;
                         $aList.push($a);
             };
             $aList = $($aList); // convert to jQuery object
-            searchFilterFunc($aList);                        
+            searchFilterFunc($aList);
         })
-        .fail(function() { 
+        .fail(function() {
             $("#SearchOptions").hide();
             clearSearchPane();
             return;
         });
     }
-   
-    function simpleSearch(searchText) {  
-        if (!searchText) 
+
+    function simpleSearch(searchText) {
+        if (!searchText)
         {
-            clearSearchPane(); 
+            clearSearchPane();
             return;
-        }         
+        }
         searchText = searchText.toLowerCase();
         var $aList = $(".toc li").filter(
             (i,el) => el.innerHTML.toLowerCase().indexOf(searchText) > -1);
-            
-        searchFilterFunc($aList);    
-    }        
+
+        searchFilterFunc($aList);
+    }
     function clearSearchPane() {
         $(".toc li, .toc ul").show(); // show all sublists
     }
 
     // list of li or list of a
-    function searchFilterFunc(target) {            
+    function searchFilterFunc(target) {
         $(".toc li").hide(); // hide all sublists
 
         target.each(function () {
-            var $a = $(this);                
+            var $a = $(this);
             var $li = $a;
-            if ($a[0].tagName != "A")                     
-                $a = $(this).find("div>a"); // div->a                
+            if ($a[0].tagName != "A")
+                $a = $(this).find("div>a"); // div->a
             else
                 $li = $a.parent().parent(); // div->li
 
-            
+
             if ($a.length > 0) {
-                const url = $a.attr('href');  
+                const url = $a.attr('href');
                 const id = $a.attr('id');
                 $li.show();
 
-                if (!url.startsWith("file:") && !url.startsWith("http")) {                              
+                if (!url.startsWith("file:") && !url.startsWith("http")) {
                     expandParents(id, true);
                 }
-            }        
+            }
         });
 
-        
+
         // keep selected item in the view when removing filter
         setTimeout(function() {
             var $sel = $(".toc .selected");
 
             if ($sel.length > 0)
-                $sel[0].scrollIntoView();    
+                $sel[0].scrollIntoView();
         },200);
     }
-    
+
 
     function hideSidebar() {
         var $sidebar = $(".sidebar-left");
@@ -441,7 +453,7 @@ var helpBuilder = null;
         var $splitter = $(".splitter");
         $sidebar.hide();
         $toggle.hide();
-        $splitter.hide();   
+        $splitter.hide();
     }
     function showSidebar() {
         var $sidebar = $(".sidebar-left");
@@ -451,13 +463,13 @@ var helpBuilder = null;
         $toggle.show();
         $splitter.show();
     }
-    
-    function expandTopic(topicId) {  
+
+    function expandTopic(topicId) {
         var $href = get$Link(topicId);
 
         if (!$href || $href.length < 1) return;
-      
-        var $ul = $href.parent().next();  // div->ul        
+
+        var $ul = $href.parent().next();  // div->ul
         if ($ul.length < 1) return;
 
         $ul.toggle();
@@ -480,7 +492,7 @@ var helpBuilder = null;
         if (!id)
             return;
 
-        var $node = $("#" + id);        
+        var $node = $("#" + id);
         $node.parents("ul, li").show();
 
         if (noFocus)
@@ -508,33 +520,36 @@ var helpBuilder = null;
             topic = query.substr(match + 6);
             topic = decodeURIComponent(topic);
         }
+
+
         var id = null;
-        $("a").each(function () {
-            if ($(this).text().toLowerCase() == topic.toLocaleLowerCase()) {
+        $(".toc a").each(function () {
+            var txt = $(this).text();
+            if (txt.toLocaleLowerCase() == topic.toLocaleLowerCase()) {
                 id = this.id;
-                return;
+                return id;
             }
         });
-        return id;        
+        return id;
     }
 
-    function tocClearSearchBox() { 
-        var val = $("#SearchBox").val();       
+    function tocClearSearchBox() {
+        var val = $("#SearchBox").val();
         if (!val)
             return;  // already empty
-    
+
         $("#SearchBox").val("");
         clearSearchPane();
 
         tocExpandAll();
-                
+
         setTimeout(function() {
             // make sure we preserve selection
             var $el = $(".selected");
             var id = '';
             if ($el.length > 0)
                 id = $el[0].id;
-            
+
             if (id)
                 expandParents(id,false);
 
@@ -542,20 +557,20 @@ var helpBuilder = null;
             $(".toc li div.selected")[0].scrollIntoView({ behavior: "instant", block: "center" });
         },150);
     }
-    
+
     function tocCollapseAll() {
-        var $uls = $("ul.toc li ul:visible");        
-        $uls.each(function () {            
+        var $uls = $("ul.toc li ul:visible");
+        $uls.each(function () {
             var $el = $(this);
             var $href = $el.prev().find("a");
             var id = $href[0].id;
             expandTopic(id);
-            
+
             //setTimeout(()=> expandTopic(id));
         });
     }
     function tocExpandAll() {
-        $("ul.toc li ul:not(:visible)").each(function () {           
+        $("ul.toc li ul:not(:visible)").each(function () {
             var $el = $(this);
             var $href = $el.prev().find("a");
             var id = $href[0].id;
@@ -566,11 +581,11 @@ var helpBuilder = null;
     function tocExpandTopLevel(){
         // expand all root topics
         $(".toc>li>div>a").each(function() {
-            // default show index tre                
+            // default show index tre
             expandTopic(this.id);
         })
     }
-    function tocExpandTop() {        
+    function tocExpandTop() {
         $("ul.toc li ul:not(:visible)").each(function () {
             var $el = $(this);
             var $href = $el.prev().find("a");
@@ -578,27 +593,27 @@ var helpBuilder = null;
             expandTopic(id);
         });
     }
-    function isLocalUrl(href) {        
+    function isLocalUrl(href) {
         if (!href)
             href = window.location.href;
         return href.startsWith("file://")
     }
-    function getIdFromUrl(href) {      
-  
+    function getIdFromUrl(href) {
+
         if (!href)
             href = window.location.href;
 
         if (href.startsWith("_"))
             return href.toLowerCase().replace(".htm","").replace("html","");
-        
+
         var id = getUrlEncodedKey("topic");
         if (!id)
             id = getUrlEncodedKey("id");
         if (!id)
-            id = getUrlEncodedKey("topicid");        
+            id = getUrlEncodedKey("topicid");
         if (!id)
             return null;
-        
+
         return id.toLowerCase();
     }
     function mtoParts(address, domain, query) {
@@ -608,7 +623,7 @@ var helpBuilder = null;
         return url;
     }
 
-    function highlightCode() {   
+    function highlightCode() {
         var pres = document.querySelectorAll("pre>code");
         for (var i = 0; i < pres.length; i++) {
             hljs.highlightBlock(pres[i]);
@@ -622,7 +637,7 @@ var helpBuilder = null;
     function CreateHeaderLinks() {
         var $h3 = $(".content-body>h2,.content-body>h3,.content-body>h4,.content-body>h1");
 
-        $h3.each(function () {            
+        $h3.each(function () {
             var $h3item = $(this);
             $h3item.css("cursor", "pointer");
 
@@ -654,20 +669,21 @@ var helpBuilder = null;
 
         });
 
-    }    
+    }
 
     function updateDocumentOutline(){
-        var navbar$ = $(".topic-outline-content");                       
+        var $contentPane = $(".content-pane");
+        var navbar$ = $(".topic-outline-content");
         navbar$.html("");
 
-        var headers$ = $(".content-pane").find("h1,h2,h3,h4");
-        
+        var headers$ = $contentPane.find("h1,h2,h3,h4");
+
         if (headers$.length < 2)
-        {                   
-            $(".content-pane").removeClass("topic-outline-visible");
+        {
+            $contentPane.removeClass("topic-outline-visible");
             $(".topic-outline-header").hide(false);
             return;
-        }                        
+        }
         for (var index = 0; index < headers$.length; index++) {
             var el = headers$[index];
             var id = el.id;
@@ -675,7 +691,7 @@ var helpBuilder = null;
                 el.id = safeId(el.innerText);
                 id = el.id
             }
-                
+
             var space = "";
             if (el.nodeName == "H1")
                 space = "outline-level1";
@@ -692,28 +708,28 @@ var helpBuilder = null;
                 a$.addClass(space);
 
             navbar$.append(a$);
-        } 
+        }
 
         $(".content-pane").addClass("topic-outline-visible");
-        $(".topic-outline-header").show(true);                    
+        $(".topic-outline-header").show(true);
     }
 
-      /* 
+      /*
         Updates the document with post-processing scripts.
         Called when page reloads.
     */
-        function refreshDocument() {            
+        function refreshDocument() {
             helpBuilder.highlightCode();
-            
+
             timeToRead();
             CreateHeaderLinks();
-            
-            helpBuilder.updateDocumentOutline();    
-            
-            var el = document; 
+
+            helpBuilder.updateDocumentOutline();
+
+            var el = document;
             if (!el)
               return;
-            
+
             // Raise a previewUpdated event on the document
             var event = new Event("previewUpdated", { bubbles: false, cancelable: true });
             //event.initEvent("previewUpdated", false, true);
@@ -723,15 +739,15 @@ var helpBuilder = null;
         }
 
 
-        function scrollSpy() {        
-            var headers$ = $(".topic-outline-content>a");        
+        function scrollSpy() {
+            var headers$ = $(".topic-outline-content>a");
             if(headers$.length < 1)
                 return;
-    
+
             for (var index = 0; index < headers$.length; index++) {
                 const hd$ = $(headers$[index]);
                 var id = hd$.attr('href');
-    
+
                 var id$;
                 try{
                      id$ = $(id);
@@ -740,9 +756,9 @@ var helpBuilder = null;
                 }
                 if(id$.length < 1)
                     continue;
-    
+
                 if(id$.isInViewport())
-                {                
+                {
                     $(".topic-outline-content *").removeClass("active");
                     hd$.addClass("active");
                     break;
@@ -756,56 +772,56 @@ var helpBuilder = null;
             var viewportTop = $(window).scrollTop();
             var viewportBottom = viewportTop + $(window).height();
             return elementBottom > viewportTop && elementTop < viewportBottom;
-        };  
+        };
 
          /*
      *  timeToRead()
-     * 
+     *
      *  Time To Read figures writes out the `Time To Read` text at the top
-     *  of the document by injecting it into the `#TimeToRead` element at 
+     *  of the document by injecting it into the `#TimeToRead` element at
      *  the top of content templates.
-     * 
+     *
      *  This function delegates to `localizedReadingTimeText()` to localize
      *  the text displayed optionally which can be overridden with a custom
      *  global (at window.) `localizedReadingTimeText()` function to provide
      *  additional localizations.
-    */    
+    */
     function timeToRead() {
         ttr$ = $("#TimeToRead");
         if (ttr$.length == 0)
             return;
-        
+
         var content = $('.content-pane').text();
-        
+
         var regExWords = /\s+/gi;
-        var wordCount = content.replace(regExWords, ' ').split(' ').length;     
+        var wordCount = content.replace(regExWords, ' ').split(' ').length;
         var wordsPerMinute = 250;   //  assumed avg reading speed
-        
+
         // figure out minutes to read
         var minutes = 0;
         if (wordCount >= wordsPerMinute)
-           minutes = wordCount / wordsPerMinute;           
+           minutes = wordCount / wordsPerMinute;
         minutes = minutes.toFixed(0);
-        
+
         // Language: en, fr, de, es etc. and then localize if possible to browser langauge
-        var lang = navigator.language.substr(0,2);        
+        var lang = navigator.language.substr(0,2);
         var readingTimeText = localizedReadingTimeText(minutes, lang);
-        
+
         if (readingTimeText)
             ttr$.html('<span><i class="fa fa-clock-o"></i> '+ readingTimeText +'</span>');
-    }  
+    }
     function safeId(inputString) {
         if (!inputString) return inputString;
        var id =  inputString.trim(inputString)
             .replace(/-/g,"--")
             .replace(/[\s,-,:,.,\',\",\\,/,(,),#<,$,%,@,!,*']/g,"-");
-        return id;               
+        return id;
     }
 })();
 
 /*
-    Loads mermaid onto a page if there's mermaid code in the page, 
-    and renders any mermaid diagrams. 
+    Loads mermaid onto a page if there's mermaid code in the page,
+    and renders any mermaid diagrams.
 */
 function mermaidLoader(mermaidUrl, mermaidConfig)
 {
@@ -819,39 +835,42 @@ function mermaidLoader(mermaidUrl, mermaidConfig)
             tertiaryColor: "#ffffff"
         }
     };
-    
+
     // handle previewUpdated event - must be declared here so always available!
-    document.addEventListener("previewUpdated", ()=> renderMermaid());
+    document.addEventListener("previewUpdated", () => {
+        helpBuilder.updateDocumentOutline();
+        renderMermaid();
+    });
 
     if (!window.mermaid)
     {
-        if (!document.querySelector(".mermaid"))  return;       
+        if (!document.querySelector(".mermaid"))  return;
         loadMermaid();  // also fires initial render on load
-        return;            
+        return;
     }
-    
-    function initializeMermaid() {        
-        window.mermaid.initialize(mermaidConfig);            
+
+    function initializeMermaid() {
+        window.mermaid.initialize(mermaidConfig);
         renderMermaid();
     }
 
-    function renderMermaid() {        
-        if (!document.querySelector(".mermaid"))  return;     
+    function renderMermaid() {
+        if (!document.querySelector(".mermaid"))  return;
 
         if (!window.mermaid)
-            loadMermaid();                
-        else            
-            window.mermaid.init(undefined,'.mermaid');    
-    } 
+            loadMermaid();
+        else
+            window.mermaid.init(undefined,'.mermaid');
+    }
 
-    function loadMermaid() {            
+    function loadMermaid() {
         if (window.mermaid) return;
 
         const script = document.createElement("script");
         script.src = mermaidUrl;
-        script.async = true;            
-        script.onload = function () {                                
-            initializeMermaid();            
+        script.async = true;
+        script.onload = function () {
+            initializeMermaid();
         };
         document.head.appendChild(script);
     }
@@ -862,7 +881,7 @@ if(helpBuilder.isLocalUrl())
     helpBuilder.initializeLayout();
 
 function scrollToPragmaLine(lineno, headerId, noScrollTimeout, noScrollTopAdjustment)
-{ 
+{
 //    setTimeout(function() {
         try {
             var $el;
@@ -870,7 +889,7 @@ function scrollToPragmaLine(lineno, headerId, noScrollTimeout, noScrollTopAdjust
                 $el = $("#" + CSS.escape(headerId));
             if (!$el || $el.length < 1)
                 $el = $("#pragma-line-" + lineno);
-            
+
             if ($el.length < 1) {
                 var origLine = lineno;
                 for (var i = 0; i < 3; i++) {
@@ -891,24 +910,24 @@ function scrollToPragmaLine(lineno, headerId, noScrollTimeout, noScrollTopAdjust
                 if ($el.length < 1)
                     return;
             }
-         
+
             $(".line-highlight").removeClass("line-highlight");
             $el.addClass("line-highlight");
             setTimeout(function() { $el.removeClass("line-highlight"); }, 1200);
-            
+
             $el[0].scrollIntoView({ behavior: "instant", block: "center" });
-            $mc = $(".main-content");                
-            $mc[0].scrollTop = $mc[0].scrollTop - 80;                        
+            $mc = $(".main-content");
+            $mc[0].scrollTop = $mc[0].scrollTop - 80;
         }
-        catch(ex) {  
-            
+        catch(ex) {
+
         }
-//    },20);       
+//    },20);
 }
 
 
 // saved Css link element
-var darkLink = null;        
+var darkLink = null;
 
 /*
     Sets the theme to dark or light.
@@ -919,7 +938,7 @@ var darkLink = null;
     if passed in the theme is assigned and saved
     to localstorage.
 
-    Uses: 
+    Uses:
 
     window.renderTheme - can be set globally to set initial
                          theme for the application if no
@@ -927,7 +946,7 @@ var darkLink = null;
                          Allows a 'default' theme to be set
 
     darkLink - global variable that holds the dark theme element
-               during page execution. Internal not public.                         
+               during page execution. Internal not public.
 */
 function setTheme(theme) {
     if (!theme) {
@@ -963,7 +982,7 @@ function enableDarkTheme() {
         darkLink.rel = "stylesheet";
         darkLink.href = link.replace('docmonster.css', 'docmonster-dark.css');
         darkLink.id = "darkStylesheet";
-        document.head.appendChild(darkLink);            
+        document.head.appendChild(darkLink);
     }
     setThemeIcon(true);
 }
@@ -980,18 +999,18 @@ function disableDarkTheme() {
 function setThemeIcon(isDark) {
     setTimeout(()=> {
         const icon = document.getElementById('themeToggleIcon');
-        const btn = document.getElementById('themeToggleBtn');        
+        const btn = document.getElementById('themeToggleBtn');
         if (icon && btn) {
             if (isDark) {
                 icon.className = 'fad fa-moon text-warning';
                 btn.setAttribute('aria-label', 'Switch to light theme');
                 btn.title = 'Switch to light theme';
-                
+
             } else {
                 icon.className = 'fa fa-sun text-warning';
                 btn.setAttribute('aria-label', 'Switch to dark theme');
                 btn.title = 'Switch to dark theme';
-                
+
             }
         }
     },25);

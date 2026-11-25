@@ -71,7 +71,7 @@
         <div class="toc-nav-container">
             <nav>
                 <ul class="toc">
-                    {{! Topic.TopicState.Data }}
+                  {{! Topic.TopicState.Data }}
                 </ul>
             </nav>
         </div>

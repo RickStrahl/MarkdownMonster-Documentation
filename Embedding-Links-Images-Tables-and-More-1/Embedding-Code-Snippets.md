@@ -1,4 +1,4 @@
-﻿You can easily embed code snippets into your Markdown Text:
+You can easily embed code snippets into your Markdown Text:
 
 * Indented Markdown Code
 * Github Flavored Code Snippets

@@ -1,4 +1,4 @@
-﻿Markdown Monster can easily embed FontAwesome icons into your Markdown text. If your target site's styles load FontAwesome you can take advantage of MM's simplified FontAwesome embedding.
+Markdown Monster can easily embed FontAwesome icons into your Markdown text. If your target site's styles load FontAwesome you can take advantage of MM's simplified FontAwesome embedding.
 
 To add a FontAwesome Icon simply use the **&#64;icon-iconName** shortcut to embed the icon. For example, the following adds FontAwesome's round circle info icon into the text below:
 

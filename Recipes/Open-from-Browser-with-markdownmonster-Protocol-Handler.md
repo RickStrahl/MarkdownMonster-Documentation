@@ -1,10 +1,12 @@
-Markdown Monster installs a  `markdownmonster:` **Application Protocol Handler** (also referenced as a **Uri Scheme** in Windows Documentation), which allows you to open Markdown Monster documents from within a Web Browser via a URL or using `ShellExecute` on Windows. Using the Protocol Handler URL you can:
+Markdown Monster installs a  `markdownmonster:` **Application Protocol Handler** (also referenced as a **Uri Scheme** in Windows Documentation), which allows you to open Markdown Monster documents from within a Web Browser via a URL or using `ShellExecute` on Windows. 
+
+Using the Protocol Handler URL you can:
 
 * **Open an existing file**  
   <small>`markdownmonster:c:/temp/test.md` (add linenumber with `:3`)</small>
 * **Open an empty document**  
   <small>`markdownmonster:untitled`</small>
-* **Open a new document with pre-set text** 
+* **Open a new document with pre-set text**  
     <small>`markdownmonster:untitled.text,# My New Document`</small>  
     <small>`markdownmonster:untitled.urlencoded,%23+My+New+Document%0AAnother+line`</small>  
 <small>`markdownmonster:untitled.json,# My new document\nAnother line`</small>  
@@ -111,7 +113,6 @@ markdownmonster:untitled.urlencoded,This%20is%20a%20test.
 So how practical are protocol handlers? This protocol helper obviously only works **if Markdown Monster is installed**. Unfortunately there's no good way to determine from within a Web page whether a protocol handler is available - the only way to know whether it's installed or not is when it fails.
 
 But, if you're building an internal application where you know people might have Markdown Monster to edit text, you can easily hook it up into pages via links or some very simple script code.
-
 
 #### Linking
 The easiest way to open Markdown Monster via Protocol Handler is by using standard `<a href>` links. 

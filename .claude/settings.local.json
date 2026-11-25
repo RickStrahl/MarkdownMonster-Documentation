@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(grep -E '^_[A-Z0-9]{8,}$')"
-    ]
-  }
-}

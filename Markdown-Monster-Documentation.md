@@ -1,8 +1,11 @@
 ![Markdown Monster Banner](/images/MarkdownMonsterSplash.png){style="max-width: 600px; width: 100%"}
 
+
 Markdown Monster is an easy to use and extensible Markdown Editor for Windows, that provides you with intuitive features to write project based Markdown based documentation quickly efficiently. 
 
 It provides many optimized support features for embedding images, links, code blocks and other resources quickly with minimal and optional user interface interaction. If you're new to Markdown these tools help you get going, for advanced users these features speed up many operations by automating and often simplifying repetitive tasks with interactive, but keyboard optimized operations.
+
+[Link](dm-topic:_INDEX#general-operation)
 
 ### Use the  Documentation, Luke
 This documentation isn't meant to cover **every** aspect of the user interface. We think that Markdown Monster is easy to use and works without requiring much hand holding. 

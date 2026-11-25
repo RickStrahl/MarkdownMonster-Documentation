@@ -107,6 +107,29 @@ ul > li > ul > li {
 hr {
     margin: 12px 0;
 }
+#MainContent {
+    container-name: main-content;
+    container-type: inline-size;
+}
+.main-content {    
+    flex: 1 1 auto;  /* grow & shrink horizontally */
+    padding: 15px;
+    width: 100%;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    -ms-overflow-style: -ms-autohiding-scrollbar !important;
+}
+.main-content::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+    background-color: #bbb;
+}
+.main-content::-webkit-scrollbar-thumb {
+    background: #656565;
+    border-radius: 0.3em;
+}
+
+
 .content-body a, a {
    font-weight: 600 !important;
    color: #4e7baf;
@@ -386,23 +409,8 @@ table p { margin-bottom: 0.5em; }
 .sidebar-toggle:hover {
     color: steelblue;
 }
-.main-content {
-    flex: 1 1 auto;  /* grow & shrink horizontally */
-    padding: 15px;
-    width: 100%;
-    overflow: auto;
-    -webkit-overflow-scrolling: touch;
-    -ms-overflow-style: -ms-autohiding-scrollbar !important;
-}
-.main-content::-webkit-scrollbar {
-    width: 9px;
-    height: 9px;
-    background-color: #bbb;
-}
-.main-content::-webkit-scrollbar-thumb {
-    background: #656565;
-    border-radius: 0.3em;
-}
+
+
 #TimeToRead {
     margin-top: 7px;
     margin-bottom: 12px;
@@ -420,7 +428,9 @@ table p { margin-bottom: 0.5em; }
 .topic-outline a {
     font-weight: normal !important;
 }
-@media(min-width: 1100px){
+
+/* @media(min-width: 1100px){  */
+ @container main-content (min-width: 920px){
     .topic-outline {
         position: fixed;
         display: block;
@@ -484,9 +494,9 @@ table p { margin-bottom: 0.5em; }
 
     .content-pane.topic-outline-visible {
         margin-right: 235px;
-    }
+    }    
 }
-@media(min-width: 1400px) {
+@container main-content (min-width: 1100px){
     .topic-outline {
         width: 400px;
         font-size: 0.725em !important;
@@ -495,6 +505,7 @@ table p { margin-bottom: 0.5em; }
         margin-right: 380px;
     }
 }
+
 /* entire content area between header and footer */
 .content-pane {
     padding: 0 10px;

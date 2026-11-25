@@ -1,4 +1,4 @@
-﻿Markdown Monster has support for Gists as embedded code snippets - and a host of other features - via a[ Gist Integration addin](https://github.com/RickStrahl/GistIntegration-MarkdownMonster-Addin) that you can install from the **Addin Manager**.
+Markdown Monster has support for Gists as embedded code snippets - and a host of other features - via a[ Gist Integration addin](https://github.com/RickStrahl/GistIntegration-MarkdownMonster-Addin) that you can install from the **Addin Manager**.
 
 Here's some of the functionality of the addin:
 

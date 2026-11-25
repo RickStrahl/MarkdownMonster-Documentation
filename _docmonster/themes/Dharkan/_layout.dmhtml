@@ -111,7 +111,7 @@
 	           </div>
 		    {{% } }}
 
-            <img src="~/images/logo.png" class="banner-logo" />
+            <img src="~/images/logo.png"  class="banner-logo" />
             <div class="projectname"> {{ Project.Title }}</div>
 
             <div class="byline">
@@ -129,13 +129,16 @@
             <div class="splitter">
             </div>
 
-            <nav class="topic-outline">
-                <div class="topic-outline-header">On this page:</div>
-                <div class="topic-outline-content"></div>
-            </nav>
+          
 
             <div id="MainContent" class="main-content">
                 <!-- Rendered Content -->
+
+                  <!-- this is fixed positioning so technically not inline but placed here so we can capture container sizing for CSS -->
+                <nav class="topic-outline">
+                    <div class="topic-outline-header">On this page:</div>
+                    <div class="topic-outline-content"></div>
+                </nav>
 
                 <article class="content-pane">
                     {{ Script.RenderContent() }}

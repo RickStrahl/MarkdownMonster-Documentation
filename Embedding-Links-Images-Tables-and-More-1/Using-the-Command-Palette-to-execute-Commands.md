@@ -1,4 +1,4 @@
-﻿The Command Palette is the Search Box at the top of the Markdown Monster window, accessible by `ctrl-shift-p`. It's a **Search and Execute** input mechanism, that allows you to search for most operations you can perform in Markdown Monster via quick lookup search.
+The Command Palette is the Search Box at the top of the Markdown Monster window, accessible by `ctrl-shift-p`. It's a **Search and Execute** input mechanism, that allows you to search for most operations you can perform in Markdown Monster via quick lookup search.
 
 ![](https://github.com/RickStrahl/ImageDrop/raw/master/MarkdownMonster/CommandPalette.gif)
 

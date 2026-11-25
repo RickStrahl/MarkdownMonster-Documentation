@@ -1,4 +1,4 @@
-﻿Image management for embedding and editing is one of strongest arguments for using a dedicated Markdown Editor. Markdown Monster gives you lots of options to embed and work with images in your documents.
+Image management for embedding and editing is one of strongest arguments for using a dedicated Markdown Editor. Markdown Monster gives you lots of options to embed and work with images in your documents.
 
 ### Image Embedding
 * [Using Markdown Syntax](#using-markdown-image-syntax)

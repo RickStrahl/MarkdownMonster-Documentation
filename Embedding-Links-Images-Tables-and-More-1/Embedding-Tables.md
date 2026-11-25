@@ -1,10 +1,11 @@
-﻿Markdown Monster includes a **Table Editor** that makes it easy to create Markdown table content more interactively.
+Markdown Monster includes a **Table Editor** that makes it easy to create Markdown table content more interactively.
 
 ### Main Features
 
 * Support for **Pipe**, **Grid** and **Html** tables
 * Two-way editing - edit existing Markdown tables in editor
 * Open from Markdown Editor, Clipboard, JSON, CSV
+* Draw Table Shape for new Tables
 * Re-format existing Markdown tables
 * Interactive cell editing
 * Live preview of rendered table
