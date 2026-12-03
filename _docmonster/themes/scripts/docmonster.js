@@ -814,7 +814,7 @@ var helpBuilder = null;
         if (!inputString) return inputString;
        var id =  inputString.trim(inputString)
             .replace(/-/g,"--")
-            .replace(/[\s,-,:,.,\',\",\\,/,(,),#<,$,%,@,!,*']/g,"-");
+            .replace(/[\s,:,.,\',\",\\,/,(,),#<,$,%,@,!,*']/g,"-");
         return id;
     }
 })();

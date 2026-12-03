@@ -4,9 +4,11 @@
     {{%
      var theme = Project.Settings.RenderTheme;
      if(Topic.TopicState.IsPreview) { }}
-    
+
     <base href="{{ Model.PageBasePath }}" />
     {{% } }}
+
+    {{ Project.Settings.WebSite.HtmlTopOfHeaderMarkup }}
 
     <meta charset="utf-8" />
     <title>{{ Topic.Title }} - {{ Project.Title }}</title>
@@ -21,7 +23,7 @@
     <link rel="stylesheet" type="text/css" href="~/_docmonster/themes/scripts/bootstrap/bootstrap.min.css" />
     <link rel="stylesheet" type="text/css" href="~/_docmonster/themes/scripts/fontawesome/css/font-awesome.min.css" />
     <link id="AppCss" rel="stylesheet" type="text/css" href="~/_docmonster/themes/{{ theme }}/docmonster.css" />
-    
+
     <script src="~/_docmonster/themes/scripts/jquery/jquery.min.js"></script>
     <script src="~/_docmonster/themes/scripts/highlightjs/highlight.pack.js"></script>
     <script src="~/_docmonster/themes/scripts/highlightjs-badge.min.js"></script>
@@ -84,6 +86,8 @@
     <meta property="og:image"
         content="{{ Project.Settings.WebSiteBaseUrl?.TrimEnd('/') }}{{ Project.Settings.RelativeBaseUrl }}images/logo.png" />
     {{% } }}
+
+    {{ Project.Settings.WebSite.HtmlEndOfHeaderMarkup }}
 </head>
 <body>
     <!-- Markdown Monster Content -->
@@ -129,7 +133,7 @@
             <div class="splitter">
             </div>
 
-          
+
 
             <div id="MainContent" class="main-content">
                 <!-- Rendered Content -->
@@ -153,9 +157,9 @@
                         updated: {{ Topic.Updated.ToString("MMM dd, yyyy") }}
                         {{% if (!string.IsNullOrEmpty(Project.Settings.SupportEmail)) { }}
                             <br />
-                            {{%      
+                            {{%
                                 string mailBody = $"Project: {Project.Title}\nTopic: {Topic.Title}\n\nUrl:\n{ Project.Settings.WebSiteBaseUrl?.TrimEnd('/') + Project.Settings.RelativeBaseUrl }{ Topic.Id }.html";
-                                mailBody = WebUtility.UrlEncode(mailBody).Replace("+", "%20");                        
+                                mailBody = WebUtility.UrlEncode(mailBody).Replace("+", "%20");
                             }}
                             <a href="mailto:{{ Project.Settings.SupportEmail }}?subject=Support: {{ Project.Title }} - {{ Topic.Title }}&body={{ mailBody }}">Comment or report problem with topic</a>
                         {{% } }}
@@ -176,8 +180,16 @@
 
     </div>   <!-- End flex-master -->
 
-
     <!-- End Markdown Monster Content -->
+    {{% if (!string.IsNullOrEmpty(Project.Settings.WebSite.GoogleAnalyticsId)) { }}
+        <script async src="https://www.googletagmanager.com/gtm.js?id={{ Project.Settings.WebSite.GoogleAnalyticsId }}"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        </script>
+    {{% } }}
 
+    {{ Project.Settings.WebSite.HtmlEndOfBodyMarkup }}
 </body>
 </html>

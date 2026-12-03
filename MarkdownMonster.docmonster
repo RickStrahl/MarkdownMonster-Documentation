@@ -15,7 +15,8 @@
       "remarks": "",
       "example": "",
       "sortOrder": 120,
-      "updated": "2026-10-08T08:28:52.3749936-10:00",
+      "isExpanded": true,
+      "updated": "2026-11-28T15:54:54.566106-10:00",
       "helpId": "2",
       "classInfo": {
         "assembly": "",
@@ -228,6 +229,7 @@
           "remarks": "",
           "example": "",
           "sortOrder": 130,
+          "isExpanded": true,
           "updated": "2026-02-06T14:25:01.7454517-10:00",
           "helpId": "1965",
           "classInfo": {
@@ -293,7 +295,7 @@
           "remarks": "",
           "example": "",
           "sortOrder": 110,
-          "updated": "2026-09-14T09:41:43.3203685-10:00",
+          "updated": "2026-11-29T12:15:25.8715044-10:00",
           "helpId": "5212",
           "classInfo": {
             "assembly": "",
@@ -517,6 +519,7 @@
       "remarks": "",
       "example": "",
       "sortOrder": 100,
+      "isExpanded": true,
       "updated": "2025-06-02T08:27:30.8488562-10:00",
       "helpId": "16442",
       "classInfo": {
@@ -1395,7 +1398,6 @@
       "remarks": "",
       "example": "",
       "sortOrder": 60,
-      "isExpanded": true,
       "updated": "2026-04-24T11:27:06.1416687-10:00",
       "helpId": "16445",
       "classInfo": {
@@ -1417,7 +1419,6 @@
           "remarks": "",
           "example": "",
           "sortOrder": 10,
-          "isExpanded": true,
           "updated": "2025-06-23T18:45:27.6401186-10:00",
           "helpId": "4",
           "classInfo": {
@@ -2351,7 +2352,6 @@
           "remarks": "",
           "example": "",
           "sortOrder": 20,
-          "isExpanded": true,
           "updated": "2025-02-23T14:15:27.0727522-10:00",
           "helpId": "4097",
           "classInfo": {
@@ -2841,6 +2841,10 @@
       "username": "rstrahl",
       "useTls": true,
       "maxUploadConnections": 15
+    },
+    "webSite": {
+      "htmlEndOfBodyMarkup": "",
+      "googleAnalyticsId": "G-YKWET1G0SN"
     }
   }
 }
