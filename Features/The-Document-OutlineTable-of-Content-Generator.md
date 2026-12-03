@@ -1,5 +1,7 @@
 You can use the Document Outline panel to navigate your open Markdown documents and generate a Table of contents for longer documents at the cursor position.
 
+[[_TOC_]]
+
 Here's what the Document Outline looks like:
 
 ![](https://github.com/RickStrahl/ImageDrop/raw/master/MarkdownMonster/DocumentOutline.gif)
@@ -19,10 +21,16 @@ The primary use for the Document outline is to provide quick document navigation
 > The Document Outline sidebar is available only on Markdown documents and disappears on non-Markdown docs.
 
 ### Embedding a Table of Contents
-The @icon-edit button in the toolbar lets you generate a Table of Contents (TOC) as a list of Markdown links that point to the internal links of the page. 
+There are two ways to generate a Table of Contents:
+
+* Static Hard Code TOC
+* Auto Generated TOC
+
+#### Static Snapshot Table of Contents
+The @icon-pen-to-square button in the toolbar lets you generate a **static** Table of Contents (TOC) as a list of Markdown links that point to the internal links of the page. The table is generated as a snapshot of the current document and embedded.
 
 #### First time TOC Creation at Cursor Position
-If no existing TOC existes in the document, a new TOC is created **at the current location and starting and with headers *below* that location**. 
+If no existing TOC exists in the document, a new TOC is created **at the current location and starting and with headers *below* that location**. 
 
 > It's often common for the TOC not to include the document title and start at the first header or after an introduction or other start of document table. In those cases you can create the TOC **after** those headers.
 
@@ -70,3 +78,11 @@ You can customize the outline level via the `MaxDocumentOutlineLevel` configurat
 ![](/images/setmaxdocumentoutlinelevel.png)
 
 The textbox lets you type in a number between 1 and 6 to specify the max outline level. 3 or 4 generally will be a good outlining level to use (4 is the default), but it depends on your writing style.
+
+#### Auto-Generated Table Of Contents
+If your target Markdown platform supports it you can also use auto-embedded table of contents which uses `[TOC]` or `[[_TOC_]]` to specify a table of contents that is updated when the document is rendered. Use the @icon-bolt-auto button.
+
+This embeds the `[TOC]` or `[[_TOC_]]` expansion variable into the document and the table of contents is created and embedded when the document is rendered.
+
+> ##### @icon-warning Make sure your Markdown Platform has support
+> Markdown Monster always renders your auto-generated TOC using its built-in rendering engine, but if you publish your Markdown to some Source Control or Blogging platform make sure that the platform supports these tags, otherwise they will not expand and just render the tags.
